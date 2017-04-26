@@ -1,20 +1,24 @@
 # vba snippets
 
-* [API in VB Help](#api-in-vb-help)
+* [API in VB](#api-in-vb)
   * [Call Back API](#call-back-api)
   * [Sleep](#sleep)
+* [CMD](#cmd)
 * [Common Classes](#common-classes)
+* [Javascript](#javascript)
 * [Other](#other)
   * [Compile](#command-line-compile-to-exe)
   * [Hex and Oct](#conversions)
   * [Run an external program and wait](#run-external-program-and-wait)
   * [Desktop Windows Re Tile](#desktop-windows-re-tile)
   * [Formats](#formats)
+* [SAP](#sap-in-vb)
+  * [Find Element](#find-element)
+  * [General Functions](#general-functions)
+  * [Grab session already opened](#grab-session-already-opened)
 * [VBA Raw Cheat Sheet](https://raw.githubusercontent.com/auto-mate/vbaAdditionalFunctions/cf3baaf28c856a38ede6beeede3ee5911347ed63/cheatSheet)
 
-
-
-## API in VB Help
+## API in VB
 
   ### Call Back API
      AddressOf procedurename ( causes the address of the procedure it precedes to be passed to an API procedure that expects a function pointer )
@@ -22,9 +26,8 @@
      Private Declare Sub Sleep Lib "kernel32" Alias "Sleep" (ByVal dwMilliseconds As Long)
 
 
-CMD
-===
-  & (Runs multiple commands eg "DIR & PAUSE") 
+## CMD
+     & (Runs multiple commands eg "DIR & PAUSE") 
 
   
 ## Common Classes
@@ -51,13 +54,16 @@ CMD
      Sub OpenBrowserAndRunInjectedJavaScript()  
 
       'NB Add Refs Internet Controls IEFrame.dll AND HTML Object Library mshtml.tlb  
-      '-------------------------------------------------------------------------  
+      '----------------------------------------------------------------------------  
+
+      'Run Injected Script
+      '-------------------
       Dim ie As New InternetExplorer, doc As HTMLDocument: ie.Visible = True: ie.Navigate2 "www.bbc.co.uk"  
       Do While ie.readyState <> READYSTATE_COMPLETE: DoEvents: Loop: Set doc = ie.document  
       doc.parentWindow.execScript "alert('OK');", "Javascript"  
 
-      'Run Known Function In a Frame  
-      '-----------------------------  
+      'Run Known Function (Here In a Frame)
+      '------------------------------------
       ie.Navigate2 "https://www.w3schools.com/js/tryit.asp?filename=tryjs_whereto_external" 
       Do While ie.readyState <> READYSTATE_COMPLETE: DoEvents: Loop
       Set doc = ie.document  
@@ -66,21 +72,43 @@ CMD
     End Sub  
 
 
-Javascript
-==========
-#Run Javascript that exists in a named frame  
-  document.iframeResult.window.myFunction() [runs myFunction from browser console when its in an iframe called "iframeResult"]
-#Get Recordset from MSAccess as Javascript Array For File "C:\\FolderA\\FolderB\\..\\...DatabaseName.accdb" And PASSWORD='password' [IE Only]  
-  function ReadAccess(sql) {var adoConn = new ActiveXObject("ADODB.Connection");var adoRS = new ActiveXObject("ADODB.Recordset");    
-  try {adoConn.Open("Provider=Microsoft.ACE.OLEDB.12.0;Data Source='C:\\FolderA\\FolderB..\\..\\DatabaseName.accdb';Jet OLEDB:Database Password='password'");}  
-  catch(err) {alert(err + "Login Error");} adoRS.Open(sql, adoConn, 1, 3); var fc = adoRS.Fields.Count; ds=[]; while (adoRS.EOF==false)    
-  {rs=[]; for (i=0;i<fc;i++) {rc=adoRS.Fields(i).value.toString();rs.push(rc);} ds.push(rs); adoRS.moveNext();} adoRS.Close(); adoConn.Close(); return ds;}  
+## Javascript
 
+### Run Javascript that exists in a named frame  
+    document.iframeResult.window.myFunction() 
+[runs myFunction from browser console when its in an iframe called "iframeResult"]
 
+### Get Recordset from MSAccess as Javascript Array For File "C:\\FolderA\\FolderB\\..\\...DatabaseName.accdb" And PASSWORD='password' [IE Only]
+  
+    function ReadAccess(sql) {var adoConn = new ActiveXObject("ADODB.Connection");
 
+      var adoRS = new ActiveXObject("ADODB.Recordset");
 
+      try {adoConn.Open("Provider=Microsoft.ACE.OLEDB.12.0;Data Source='C:\\FolderA\\FolderB..\\..\\DatabaseName.accdb';Jet OLEDB:Database Password='password'");}  
 
+      catch(err) {alert(err + "Login Error");} 
 
+      adoRS.Open(sql, adoConn, 1, 3); 
+      var fc = adoRS.Fields.Count; 
+      ds=[]; 
+
+      while (adoRS.EOF==false)    
+        {rs=[]; 
+
+         for (i=0;i<fc;i++) 
+           {rc=adoRS.Fields(i).value.toString();
+            rs.push(rc);
+           } 
+
+        ds.push(rs); 
+        adoRS.moveNext();
+        } 
+
+      adoRS.Close(); 
+      adoConn.Close(); 
+
+      return ds;
+      }  
 
 ## Other
 
@@ -112,15 +140,11 @@ Javascript
 *NB Use Chr(34) Not " when using in code*
   
 
-  SAP in VB
-  =========
-  #Grab session already opened
-    Set SapApplication = SapGuiAuto.GetScriptingEngine  
-    Set Connection = SapApplication.OpenConnection("Your Systems Name", True)  
-    Set sessionN = Connection.Children(0)
-  #Find Element
+## SAP in VB
+
+  ### Find Element
      sessionN.findById("ID").SelectAfunction
-  #General Functions
+  ### General Functions
     .Maximize
     .pressToolbarButton "&MB_VARIANT"
     .pressToolbarContextButton "&MB_EXPORT"
@@ -128,23 +152,26 @@ Javascript
     .SetFocus
     .Select
     .SendVkey
-  #Check Box Functions
-    .Selected=True
-  #List Box Functions
-    .Key="n"
-  #Text Box Functions
-    .text
-  #Button Functions
+  #### Button Functions
     .press
-  #ShellGrid Functions
+  #### Check Box Functions
+    .Selected=True
+  #### List Box Functions
+    .Key="n"
+  #### ShellGrid Functions
     .visiblerowcount 
     .getcellvalue(n, "COLUMN NAME") 
     .currentCellRow = n
     .selectedRows = "" & n & ""
     .doubleClickCurrentCell
     .ClickCurrentCell
+  #### Text Box Functions
+    .text
 
-
+  ### Grab session already opened
+    Set SapApplication = SapGuiAuto.GetScriptingEngine  
+    Set Connection = SapApplication.OpenConnection("Your Systems Name", True)  
+    Set sessionN = Connection.Children(0)
 
     
 ##  UI in VBA [nameOfYourChoice]
