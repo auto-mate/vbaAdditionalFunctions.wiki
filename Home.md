@@ -1,4 +1,4 @@
-# vba snippets
+# Snippets 
 
 * [API in VB](#api-in-vb)
   * [Call Back API](#call-back-api)
@@ -16,6 +16,16 @@
   * [Find Element](#find-element)
   * [General Functions](#general-functions)
   * [Grab session already opened](#grab-session-already-opened)
+* 
+  * [Required Reference](#required-reference)
+  * [Create Automation Object](#create-automation-object)
+  * [Get Root Element](#get-root-element)
+  * [Get All Children In Array](#get-all-children-in-array)
+  * [Get a Value Procedure (Text and Number) and Use](#get-a-value-procedure-(text-and-number)-and-use)
+  * [Get an Invoke Procedure and Use](#get-an-invoke-procedure-and-use)
+  * [Get an Expand/Collapse Procedure and Use](#get-an-expand/collapse-procedure-and-use)
+  * [Customised FindAll (e.g UIA_LocalizedControlTypePropertyId = "menu item")](#customised-findall-(e.g-uia-localizedcontroltypepropertyid-=-"menu-item"))
+
 * [VBA Raw Cheat Sheet](https://raw.githubusercontent.com/auto-mate/vbaAdditionalFunctions/cf3baaf28c856a38ede6beeede3ee5911347ed63/cheatSheet)
 
 ## API in VB
@@ -176,22 +186,38 @@
     
 ##  UI in VBA [nameOfYourChoice]
 
-  **Add Ref** 
+  ### Required Reference 
     C:\windows\system32\UIAutomationCore.dll
-  #Create Automation Object# 
+
+  ### Create Automation Object
+
     Dim [UIObj] as New CUIAutomation
-  #Get Root Element#
+
+  ### Get Root Element
+
     Dim [Dsktp] As IUIAutomationElement : Set [Dsktp] = [UIObj].GetRootElement 
-  #Get All Children In Array# 
+
+  ### Get All Children In Array
+
     Dim [DtChildNodes] As IUIAutomationElementArray : Set [DtChildNodes] = [Dsktp].FindAll(TreeScope_Children, Auto.CreateTrueCondition)
-  #Get a Value Procedure (Text and Number) and Use# 
+
+  ### Get a Value Procedure (Text and Number) and Use
+ 
     Dim [VAL] As IUIAutomationValuePattern : Set [VAL] = [DialogNodes].GetElement([n]).GetCurrentPattern(UIA_PatternIds.UIA_ValuePatternId) :[VAL].SetValue [MyFilename]
-  #Get an Invoke Procedure and Use# 
+
+  ### Get an Invoke Procedure and Use
     Dim [INV] As IUIAutomationInvokePattern : Set [INV] = [obSubMenuList].GetElement([n]).GetCurrentPattern(UIA_PatternIds.UIA_InvokePatternId) : [INV].Invoke
-  #Get an Expand/Collapse Procedure and Use#
+
+  ### Get an Expand/Collapse Procedure and Use
+
     Dim [EXP] As IUIAutomationExpandCollapsePattern : Set [EXP] = [obMenuList].GetElement([n]).GetCurrentPattern(UIA_PatternIds.UIA_ExpandCollapsePatternId):[EXP].Expand
-  #Customised FindAll (e.g UIA_LocalizedControlTypePropertyId = "menu item")#
-   Dim [SubMenuList] As IUIAutomationElementArray
-   Set [SubMenuList] = [DtChildNodes].GetElement([n]).FindAll(TreeScope_Subtree, Auto.CreatePropertyCondition(UIA_PropertyIds.UIA_LocalizedControlTypePropertyId, "menu item"))    
+
+  ### Customised FindAll (e.g UIA_LocalizedControlTypePropertyId = "menu item")
+    Dim [SubMenuList] As IUIAutomationElementArray
+    Set [SubMenuList] = [DtChildNodes].GetElement([n]).FindAll(TreeScope_Subtree, Auto.CreatePropertyCondition(UIA_PropertyIds.UIA_LocalizedControlTypePropertyId, "menu item"))    
 
  
+
+
+
+
