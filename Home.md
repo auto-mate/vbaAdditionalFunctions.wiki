@@ -5,7 +5,7 @@
   * [Sleep](#sleep)
 * [CMD](#cmd)
 * [Common Classes](#common-classes)
-* [HTML](#HTML)
+* [HTML](#html)
 * [Javascript](#javascript)
 * [Other](#other)
   * [Compile](#command-line-compile-to-exe)
