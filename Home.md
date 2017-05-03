@@ -7,6 +7,8 @@
 * [Common Classes](#common-classes)
 * [HTML](#html)
 * [Javascript](#javascript)
+  * [Run Existing Script](#run-existing-script) 
+  * [ADO](#ado)
 * [Other](#other)
   * [Compile](#command-line-compile-to-exe)
   * [Hex and Oct](#conversions)
@@ -85,11 +87,11 @@
 
 
 ## Javascript
-
+### Run Existing Script
 ### Run Javascript that exists in a named frame  
     document.iframeResult.window.myFunction() 
 [runs myFunction from browser console when its in an iframe called "iframeResult"]
-
+### ADO
 ### Get Recordset from MSAccess as Javascript Array For File "C:\\FolderA\\FolderB\\..\\...DatabaseName.accdb" And PASSWORD='password' [IE Only]
   
     function ReadAccess(sql) {var adoConn = new ActiveXObject("ADODB.Connection");
