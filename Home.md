@@ -9,6 +9,7 @@
 * [Javascript](#javascript)
   * [Run Existing Script](#run-existing-script) 
   * [ADO](#ado)
+  * [ADO MS Access In IE Javascript](#ado-access-in-ie-javascript)
 * [Other](#other)
   * [Compile](#command-line-compile-to-exe)
   * [Hex and Oct](#conversions)
@@ -94,7 +95,8 @@
 ### ADO
 ### ADO WildCard
     Not Just JavaScript but use % not * when using LIKE in Access even if query saved in Access!
-### Get Recordset from MSAccess as Javascript Array For File "C:\\FolderA\\FolderB\\..\\...DatabaseName.accdb" And PASSWORD='password' [IE Only]
+### ADDO Access in IE Javascript 
+    Get Recordset from MSAccess as Javascript Array For File "C:\\FolderA\\FolderB\\..\\...DatabaseName.accdb" And PASSWORD='password' [IE Only]
   
     function ReadAccess(sql) {var adoConn = new ActiveXObject("ADODB.Connection");
 
