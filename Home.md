@@ -9,6 +9,7 @@
 * [Javascript](#javascript)
   * [Run Existing Script](#run-existing-script) 
   * [ADO](#ado)
+  * [ADO WildCard For Access NOT just JavaScript!](#ado-wildcard)
   * [ADO MS Access In IE Javascript](#ado-access-in-ie-javascript)
 * [Other](#other)
   * [Compile](#command-line-compile-to-exe)
@@ -94,9 +95,9 @@
 [runs myFunction from browser console when its in an iframe called "iframeResult"]
 ### ADO
 ### ADO WildCard
-    Not Just JavaScript but use % not * when using LIKE in Access even if query saved in Access!
-### ADDO Access in IE Javascript 
-    Get Recordset from MSAccess as Javascript Array For File "C:\\FolderA\\FolderB\\..\\...DatabaseName.accdb" And PASSWORD='password' [IE Only]
+    Not Just JavaScript but [  U S E  %    N O T  *   ] when using LIKE in Access even if query saved in Access!
+### ADO Access in IE Javascript 
+ ****   Get Recordset from MSAccess as Javascript Array For File "C:\\FolderA\\FolderB\\..\\...DatabaseName.accdb" And PASSWORD='password' [IE Only]
   
     function ReadAccess(sql) {var adoConn = new ActiveXObject("ADODB.Connection");
 
@@ -229,3 +230,4 @@
 
 
 
+********
