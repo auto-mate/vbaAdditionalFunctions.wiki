@@ -92,6 +92,8 @@
     document.iframeResult.window.myFunction() 
 [runs myFunction from browser console when its in an iframe called "iframeResult"]
 ### ADO
+### ADO WildCard
+    Not Just JavaScript but use % not * when using LIKE in Access even if query saved in Access!
 ### Get Recordset from MSAccess as Javascript Array For File "C:\\FolderA\\FolderB\\..\\...DatabaseName.accdb" And PASSWORD='password' [IE Only]
   
     function ReadAccess(sql) {var adoConn = new ActiveXObject("ADODB.Connection");
