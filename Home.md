@@ -17,6 +17,7 @@
   * [Run an external program and wait](#run-external-program-and-wait)
   * [Desktop Windows Re Tile](#desktop-windows-re-tile)
   * [Formats](#formats)
+  * [Clear Access Nulls](#clear-access-nulls)
 * [SAP](#sap-in-vb)
   * [Find Element](#find-element)
   * [General Functions](#general-functions)
@@ -157,7 +158,50 @@
     format(1234567.20,"#,###,.00")=1234.57 
 
 *NB Use Chr(34) Not " when using in code*
+
+  ### Clear Access Nulls
+
+Function NullRem(TableName As String)
+  Dim rcs As Recordset
+  Set rcs = CurrentDb.OpenRecordset("SELECT TOP 1 * FROM [" & TableName & "]")
   
+  If Not rcs.EOF Then 'Do ALL
+  
+  For n = 0 To rcs.Fields.Count - 1
+       
+       fldName = rcs.Fields(n).Name
+       Debug.Print "updating " & fldName: DoEvents
+       
+  Select Case rcs.Fields(n).Type
+    
+    ' 1 Bool
+    Case 1
+    
+    ' 4 Number Long Int
+    Case 4
+      SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = 0 WHERE [" & fldName & "] Is Null"
+    
+    ' 7 Number Double
+    Case 7
+      SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = 0 WHERE [" & fldName & "] Is Null"
+    
+    ' 8 Date/Time
+    Case 8
+      SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = #1/1/2000# WHERE [" & fldName & "] Is Null"
+    '10 Text
+    Case 10
+      SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = """" WHERE [" & fldName & "] Is Null"
+  
+  End Select
+    
+  CurrentDb.Execute (SQL)
+  Debug.Print "RecordsAffected [" & TableName & "].[" & fldName & "] = " & CurrentDb.RecordsAffected: DoEvents
+  Next
+  
+  End If 'End Do ALL
+
+End Function
+
 
 ## SAP in VB
 
