@@ -62,7 +62,7 @@
     InternetExplorer (Turn Off Enable Protected Mode if dissconnection!)
 
 ## HTML
-  ### <xmp> for code!!
+  ### < x m p > for code!!
 
 
 ## IE Browser Via VBA
@@ -161,46 +161,46 @@
 
   ### Clear Access Nulls
 
-Function NullRem(TableName As String)
-  Dim rcs As Recordset
-  Set rcs = CurrentDb.OpenRecordset("SELECT TOP 1 * FROM [" & TableName & "]")
+    Function NullRem(TableName As String)  
+      Dim rcs As Recordset  
+      Set rcs = CurrentDb.OpenRecordset("SELECT TOP 1 * FROM [" & TableName & "]")  
   
-  If Not rcs.EOF Then 'Do ALL
-  
-  For n = 0 To rcs.Fields.Count - 1
+      If Not rcs.EOF Then 'Do ALL    
+      For n = 0 To rcs.Fields.Count - 1
        
-       fldName = rcs.Fields(n).Name
-       Debug.Print "updating " & fldName: DoEvents
+        fldName = rcs.Fields(n).Name  
+        Debug.Print "updating " & fldName: DoEvents
        
-  Select Case rcs.Fields(n).Type
+        Select Case rcs.Fields(n).Type
     
-    ' 1 Bool
-    Case 1
+          '1 Bool  
+           Case 1
     
-    ' 4 Number Long Int
-    Case 4
-      SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = 0 WHERE [" & fldName & "] Is Null"
+         ' 4 Number Long Int  
+           Case 4  
+             SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = 0 WHERE [" & fldName & "] Is Null"
     
-    ' 7 Number Double
-    Case 7
-      SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = 0 WHERE [" & fldName & "] Is Null"
+         ' 7 Number Double  
+           Case 7  
+             SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = 0 WHERE [" & fldName & "] Is Null"
     
-    ' 8 Date/Time
-    Case 8
-      SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = #1/1/2000# WHERE [" & fldName & "] Is Null"
-    '10 Text
-    Case 10
-      SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = """" WHERE [" & fldName & "] Is Null"
+          ' 8 Date/Time  
+            Case 8  
+              SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = #1/1/2000# WHERE [" & fldName & "] Is Null"  
+          
+          '10 Text  
+           Case 10  
+             SQL = "UPDATE [" & TableName & "] SET [" & fldName & "] = """" WHERE [" & fldName & "] Is Null"  
   
-  End Select
+        End Select
     
-  CurrentDb.Execute (SQL)
-  Debug.Print "RecordsAffected [" & TableName & "].[" & fldName & "] = " & CurrentDb.RecordsAffected: DoEvents
-  Next
+        CurrentDb.Execute (SQL)  
+        Debug.Print "RecordsAffected [" & TableName & "].[" & fldName & "] = " & CurrentDb.RecordsAffected: DoEvents  
+     Next  
   
-  End If 'End Do ALL
+     End If 'End Do ALL  
 
-End Function
+    End Function  
 
 
 ## SAP in VB
