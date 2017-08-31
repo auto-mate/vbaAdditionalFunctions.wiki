@@ -31,7 +31,8 @@
   * [Get an Invoke Procedure and Use](#get-an-invoke-procedure-and-use)
   * [Get an Expand/Collapse Procedure and Use](#get-an-expand/collapse-procedure-and-use)
   * [Customised FindAll (e.g UIA_LocalizedControlTypePropertyId = "menu item")](#customised-findall-(e.g-uia-localizedcontroltypepropertyid-=-"menu-item"))
-
+* [SQL](#sql)
+  * [VBA ADODB Connect SQLServer](#vba-sqlserver-connection)
 * [VBA Raw Cheat Sheet](https://raw.githubusercontent.com/auto-mate/vbaAdditionalFunctions/cf3baaf28c856a38ede6beeede3ee5911347ed63/cheatSheet)
 
 ## API in VB
@@ -270,8 +271,38 @@
     Set [SubMenuList] = [DtChildNodes].GetElement([n]).FindAll(TreeScope_Subtree, Auto.CreatePropertyCondition(UIA_PropertyIds.UIA_LocalizedControlTypePropertyId, "menu item"))    
 
  
+## SQL
 
+  ### VBA-SqlServer Connection
 
+    Sub SQLServerConn()
+
+    Dim conn As ADODB.Connection
+    Dim rs As ADODB.Recordset
+    Dim sConnString As String
+ 
+    ' Create the connection string.
+    sConnString = "Provider=SQLOLEDB;Data Source=AH731392\SQLEXPRESS;" & _
+                  "Initial Catalog=WolvesReporting;" & _
+                  "Integrated Security=SSPI;"
+    
+    ' Create the Connection and Recordset objects.
+    Set conn = New ADODB.Connection
+    Set rs = New ADODB.Recordset
+    
+    ' Open the connection and execute.
+    conn.Open sConnString
+    Set rs = conn.Execute("SELECT * FROM CONFIG;")
+
+    Do While Not rs.EOF
+      Debug.Print rs(0)
+      rs.MoveNext
+    Loop
+    
+    Set rs = Nothing
+    Set conn = Nothing
+ 
+    End Sub
 
 
 ********
