@@ -282,8 +282,8 @@
     Dim sConnString As String
  
     ' Create the connection string.
-    sConnString = "Provider=SQLOLEDB;Data Source=<S E R V E R>\<S Q L E X P R E S S>;" & _
-                  "Initial Catalog=<D B N AM E>;" & _
+    sConnString = "Provider=SQLOLEDB;Data Source=< S E R V E R >\< S Q L E X P R E S S >;" & _
+                  "Initial Catalog=< D B N A M E >;" & _
                   "Integrated Security=SSPI;"
     
     ' Create the Connection and Recordset objects.
@@ -292,7 +292,7 @@
     
     ' Open the connection and execute.
     conn.Open sConnString
-    Set rs = conn.Execute("SELECT * FROM <T A B L E>;")
+    Set rs = conn.Execute("SELECT * FROM < T A B L E >;")
 
     Do While Not rs.EOF
       Debug.Print rs(0)
