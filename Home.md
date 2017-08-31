@@ -282,8 +282,8 @@
     Dim sConnString As String
  
     ' Create the connection string.
-    sConnString = "Provider=SQLOLEDB;Data Source=AH731392\SQLEXPRESS;" & _
-                  "Initial Catalog=WolvesReporting;" & _
+    sConnString = "Provider=SQLOLEDB;Data Source=SERVER\SQLEXPRESS;" & _
+                  "Initial Catalog=DBNAME;" & _
                   "Integrated Security=SSPI;"
     
     ' Create the Connection and Recordset objects.
