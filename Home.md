@@ -44,7 +44,14 @@
 
 
 ## CMD
+     ### Multipart Commands
      & (Runs multiple commands eg "DIR & PAUSE") 
+     ### Prompt
+     Prompt $P$G x:\\\\\> $P=Path $G =>
+     ### Redirect
+     1> newfile.txt = STDOUT to newfile.txt
+     2> errfile.txt = STDERR to errfile.txt
+    
 
   
 ## Common Classes
